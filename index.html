@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pestañas Web</title>
+
+    <style>
+        body { font-family: Arial; margin: 20px; }
+
+        .tabs { display: flex; cursor: pointer; }
+
+        .tab {
+            padding: 10px 20px;
+            background: #ddd;
+            margin-right: 5px;
+            border-radius: 5px 5px 0 0;
+        }
+
+        .tab.active { background: #fff; font-weight: bold; }
+
+        .content {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 0 5px 5px 5px;
+        }
+
+        .hidden { display: none; }
+
+        img {
+            width: 250px;
+            margin-top: 10px;
+        }
+
+        .autor {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Configuración de página web con pestañas</h2>
+<p class="autor">Realizado por: <b>Fausto Gallegos</b></p>
+
+<!-- PESTAÑAS -->
+<div class="tabs">
+    <div class="tab active" onclick="openTab('p1', this)">Pestaña 1</div>
+    <div class="tab" onclick="openTab('p2', this)">Pestaña 2</div>
+</div>
+
+<!-- ================= PESTAÑA 1 ================= -->
+<div id="p1" class="content">
+    <h3>Pestaña 1: Conceptos</h3>
+
+    <h4>¿Qué es Cloud Computing?</h4>
+    <p>Es la entrega de servicios de computación (servidores, almacenamiento, bases de datos) a través de internet.</p>
+    <img src="cloud.jpg" alt="Cloud Computing">
+
+    <h4>¿Qué es SaaS, PaaS e IaaS?</h4>
+    <p>
+        <b>SaaS:</b> Software listo para usar en la nube.<br>
+        <b>PaaS:</b> Plataforma para desarrollar aplicaciones.<br>
+        <b>IaaS:</b> Infraestructura virtual como servidores y redes.
+    </p>
+    <img src="saas-paas-iaas.jpg" alt="Modelos Cloud">
+
+    <h4>¿Qué es Virtualización?</h4>
+    <p>Es crear máquinas o recursos virtuales a partir de hardware físico.</p>
+    <img src="virtualizacion.jpg" alt="Virtualización">
+
+    <h4>¿Qué es Docker?</h4>
+    <p>Es una plataforma de contenedores para ejecutar aplicaciones de forma aislada.</p>
+    <img src="docker.jpg" alt="Docker">
+</div>
+
+<!-- ================= PESTAÑA 2 ================= -->
+<div id="p2" class="content hidden">
+    <h3>Pestaña 2: Herramientas</h3>
+
+    <h4>Anydesk</h4>
+    <p>Es una herramienta para acceso remoto rápido y seguro.</p>
+    <img src="anydesk.png" alt="Anydesk">
+
+    <h4>TeamViewer</h4>
+    <p>Es una aplicación para control remoto, videollamadas y soporte técnico.</p>
+    <img src="teamviewer.png" alt="TeamViewer">
+</div>
+
+<!-- SCRIPT PARA CAMBIAR PESTAÑAS -->
+<script>
+function openTab(tabId, element) {
+    // Ocultar contenidos
+    document.querySelectorAll('.content').forEach(c => c.classList.add('hidden'));
+
+    // Quitar activo de todas las pestañas
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+    // Mostrar contenido seleccionado
+    document.getElementById(tabId).classList.remove('hidden');
+
+    // Activar pestaña clickeada
+    element.classList.add('active');
+}
+</script>
+
+</body>
+</html>
